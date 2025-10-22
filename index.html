@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Farms - Fresh from Farm to Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #28A745 0%, #1e7e34 100%);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #FFF9F0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #FFF9F0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            color: #B5651D;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.9), rgba(30, 126, 52, 0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23e8f5e9" width="1200" height="600"/><path fill="%2328A745" opacity="0.1" d="M0 300L50 280C100 260 200 220 300 200C400 180 500 180 600 200C700 220 800 260 900 280C1000 300 1100 300 1150 300L1200 300L1200 600L1150 600C1100 600 1000 600 900 600C800 600 700 600 600 600C500 600 400 600 300 600C200 600 100 600 50 600L0 600Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            padding: 180px 5% 100px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #B5651D;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #8b4e15;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(181, 101, 29, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #28A745;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #FFF9F0;
+            padding: 3rem 5%;
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            animation: countUp 1s ease;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #28A745;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Content Sections */
+        .section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            color: #28A745;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section p {
+            text-align: center;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-card h3 {
+            color: #28A745;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Dashboard Tables */
+        .dashboard-container {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow-x: auto;
+            margin-bottom: 3rem;
+        }
+
+        .dashboard-container h3 {
+            color: #28A745;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: linear-gradient(135deg, #28A745 0%, #1e7e34 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.2);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #28A745 0%, #1e7e34 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+
+        .step h3 {
+            color: #28A745;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Subscription Cards */
+        .subscription-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .subscription-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .subscription-card:hover {
+            border-color: #28A745;
+            transform: scale(1.05);
+        }
+
+        .subscription-card h3 {
+            color: #28A745;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            color: #B5651D;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .subscription-card ul {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .subscription-card li {
+            padding: 0.5rem 0;
+            color: #666;
+        }
+
+        .subscription-card li:before {
+            content: "✓ ";
+            color: #28A745;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #28A745;
+        }
+
+        .contact-info {
+            background: linear-gradient(135deg, #28A745 0%, #1e7e34 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1rem;
+            color: white;
+            text-align: left;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #28A745;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: #28A745;
+        }
+
+        .tech-stack {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: #888;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">🌾 Our Farms</div>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#subscription">Subscribe</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Fresh from the Farm to Your Table</h1>
+        <p>Connecting farmers directly with consumers for fresh, traceable vegetables and fair prices</p>
+        <div class="cta-buttons">
+            <a href="FreshProduceSection.html" class="btn btn-primary">Buy Fresh Produce</a>
+            <a href="#contact" class="btn btn-secondary">Register as Farmer</a>
+            <a href="#dashboard" class="btn btn-secondary">Track Your Box</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <div class="stats">
+        <div class="stat-item">
+            <h3>500+</h3>
+            <p>Active Farmers</p>
+        </div>
+        <div class="stat-item">
+            <h3>2000+</h3>
+            <p>Happy Customers</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Traceable Produce</p>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <h2>About Our Farms</h2>
+        <p>Founded by passionate students from Aditya College of Engineering & Technology, Peddapuram, Our Farms is revolutionizing the agricultural supply chain by connecting farmers directly with consumers.</p>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <h3>🎯 Our Mission</h3>
+                <p>Empower small and marginal farmers by eliminating middlemen, ensuring they receive fair prices for their hard work while delivering the freshest produce to consumers.</p>
+            </div>
+            <div class="about-card">
+                <h3>🌟 Our Vision</h3>
+                <p>Build a transparent, tech-driven agricultural ecosystem that promotes sustainable farming, supports local communities, and enriches lives through quality produce.</p>
+            </div>
+            <div class="about-card">
+                <h3>💚 Our Impact</h3>
+                <p>Creating a direct farm-to-table connection that benefits everyone - farmers earn more, customers get fresher produce, and the environment thrives with reduced food miles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Farmer Dashboard -->
+    <section class="section" id="dashboard">
+        <h2>Live Farmer Dashboard</h2>
+        <p>Real-time view of our amazing farmers and their fresh produce</p>
+        
+        <div class="dashboard-container">
+            <h3>🌾 Active Farmers</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Farmer ID</th>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Product</th>
+                        <th>Price (₹/kg)</th>
+                        <th>Quantity</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>F001</td>
+                        <td>Ram Babu</td>
+                        <td>Kakinada</td>
+                        <td>Tomatoes</td>
+                        <td>₹28</td>
+                        <td>150 kg</td>
+                        <td>⭐4.7</td>
+                    </tr>
+                    <tr>
+                        <td>F002</td>
+                        <td>Venkat Rao</td>
+                        <td>Rajahmundry</td>
+                        <td>Spinach</td>
+                        <td>₹20</td>
+                        <td>90 kg</td>
+                        <td>⭐4.5</td>
+                    </tr>
+                    <tr>
+                        <td>F003</td>
+                        <td>Suri Babu</td>
+                        <td>Peddapuram</td>
+                        <td>Potatoes</td>
+                        <td>₹25</td>
+                        <td>120 kg</td>
+                        <td>⭐4.8</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Customer Dashboard -->
+        <div class="dashboard-container">
+            <h3>🛒 Customer Activity</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer ID</th>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Preferred Box</th>
+                        <th>Subscription</th>
+                        <th>Last Order</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>C101</td>
+                        <td>Meena Sharma</td>
+                        <td>Vijayawada</td>
+                        <td>Leafy Greens</td>
+                        <td>Weekly</td>
+                        <td>Oct 18, 2025</td>
+                    </tr>
+                    <tr>
+                        <td>C102</td>
+                        <td>Arjun Rao</td>
+                        <td>Vizag</td>
+                        <td>Mixed Veg Box</td>
+                        <td>Monthly</td>
+                        <td>Oct 10, 2025</td>
+                    </tr>
+                    <tr>
+                        <td>C103</td>
+                        <td>Priya Das</td>
+                        <td>Kakinada</td>
+                        <td>Organic Tomatoes</td>
+                        <td>Weekly</td>
+                        <td>Oct 20, 2025</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works" style="background: #FFF9F0;">
+        <h2>How It Works</h2>
+        <p>Four simple steps to connect farmers with fresh produce lovers</p>
+        
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Farmers Upload</h3>
+                <p>Farmers list their fresh produce with photos, prices, and availability on our platform.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Browse & Subscribe</h3>
+                <p>Customers explore available produce and choose weekly or monthly subscription boxes.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>QR Traceability</h3>
+                <p>Each product comes with a QR code linking back to the farm and farmer details.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Secure Delivery</h3>
+                <p>Payment processed securely, and fresh produce delivered straight to your doorstep.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Plans -->
+    <section class="section" id="subscription">
+        <h2>Choose Your Subscription</h2>
+        <p>Flexible plans designed to fit your lifestyle and budget</p>
+        
+        <div class="subscription-grid">
+            <div class="subscription-card">
+                <h3>Weekly Box</h3>
+                <div class="price">₹299<span style="font-size: 1rem;">/week</span></div>
+                <ul>
+                    <li>5-7 varieties of vegetables</li>
+                    <li>3-4 kg total produce</li>
+                    <li>Fresh delivery every week</li>
+                    <li>QR code traceability</li>
+                    <li>Cancel anytime</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Subscribe Now</a>
+            </div>
+            
+            <div class="subscription-card">
+                <h3>Monthly Box</h3>
+                <div class="price">₹999<span style="font-size: 1rem;">/month</span></div>
+                <ul>
+                    <li>10-12 varieties of vegetables</li>
+                    <li>15-18 kg total produce</li>
+                    <li>4 deliveries per month</li>
+                    <li>Premium packaging</li>
+                    <li>Priority support</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Subscribe Now</a>
+            </div>
+            
+            <div class="subscription-card">
+                <h3>Custom Order</h3>
+                <div class="price">Flexible</div>
+                <ul>
+                    <li>Choose your own vegetables</li>
+                    <li>Customize quantity</li>
+                    <li>One-time or recurring</li>
+                    <li>Special requests welcome</li>
+                    <li>Farm visit options</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <h2>Get In Touch</h2>
+        <p>Have questions? Want to join as a farmer? We'd love to hear from you!</p>
+        
+        <div class="contact-grid">
+            <div class="contact-form">
+                <h3 style="color: #28A745; margin-bottom: 1rem;">Send Us a Message</h3>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <input type="text" placeholder="Subject">
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </div>
+            
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p><strong>📧 Email:</strong><br>support@ourfarms.in</p>
+                <p><strong>📍 Address:</strong><br>Aditya College of Engineering & Technology<br>Peddapuram, Andhra Pradesh</p>
+                <p><strong>📱 Phone:</strong><br>+91 XXXX-XXXXXX</p>
+                <p><strong>⏰ Support Hours:</strong><br>Monday - Saturday: 9:00 AM - 6:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Our Farms</h3>
+                <p>Empowering farmers and enriching communities through direct farm-to-table connections.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#about">About Us</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#subscription">Subscription</a>
+            </div>
+            <div class="footer-section">
+                <h3>For Farmers</h3>
+                <a href="#contact">Register Now</a>
+                <a href="#dashboard">Farmer Login</a>
+                <a href="#">Resources</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="footer-section">
+                <h3>For Customers</h3>
+                <a href="#subscription">Subscribe</a>
+                <a href="#dashboard">Track Order</a>
+                <a href="#">FAQ</a>
+                <a href="#contact">Contact Us</a>
+            </div>
+        </div>
+        <div class="tech-stack">
+            <p>Powered by React.js | Node.js | MySQL | Razorpay | AWS | QR Code Tech</p>
+            <p style="margin-top: 1rem;">© 2025 Our Farms. All rights reserved. | Built with ❤️ by Aditya College of Engineering & Technology</p>
+        </div>
+    </footer>
+</body>
+</html>
